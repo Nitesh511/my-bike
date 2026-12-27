@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Xpulse 200 4V in 3D</title>
+<meta name="claude:search" content="An interactive 3D model of the Hero Xpulse 200 4V adventure motorcycle in white and blue. Drag to orbit, zoom in on details, jump to set views, turn the handlebar, spin the wheels and add or remove the crash guard. A full-screen product viewer or turntable on a dusty tan studio floor.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,500;0,600;1,700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#c4ae8f,#3b342c);--ink:light-dark(#141d57,#f6f1e8);--bar:light-dark(#141d57,#f6f1e8);--on:light-dark(#fff,#1d1914);--red:light-dark(#c30d14,#ff5a55)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.4 "Chakra Petch","Segoe UI",system-ui,sans-serif;overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+header{padding:20px max(20px,3vw) 8px}
+h1{margin:0;font-size:clamp(32px,5vw,52px);line-height:1.05;font-style:italic;font-weight:700}
+header p{margin:6px 0 0;max-width:46ch}
+#stage{grid-row:2;position:relative;overflow:hidden;touch-action:none;cursor:grab;outline-offset:-4px}
+#stage:active{cursor:grabbing}
+#stage canvas{display:block;position:absolute;inset:0}
+#msg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;font-size:20px;font-weight:600;pointer-events:none}
+footer{grid-row:3;display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;justify-content:space-between;padding:12px max(20px,3vw) 20px}
+.set{display:flex;flex-wrap:wrap;gap:6px}
+button{font:inherit;font-weight:600;min-height:44px;padding:0 15px;border:2px solid var(--bar);border-radius:4px;background:transparent;color:var(--ink);cursor:pointer}
+button:hover{background:color-mix(in srgb,var(--bar) 14%,transparent)}
+button[aria-pressed=true]{background:var(--bar);color:var(--on)}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+label{display:flex;align-items:center;gap:10px;font-weight:600;min-height:44px}
+input[type=range]{width:130px;height:44px;margin:0;accent-color:var(--red);background:transparent}
+@media(max-width:600px){header{padding-top:14px}button{padding:0 11px;font-size:15px}footer{gap:8px 16px;padding-bottom:14px}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
+</head>
+<body>
+<header><h1>Hero Xpulse 200 4V</h1><p>Drag to turn it, scroll or pinch to zoom, right-drag to slide.</p></header>
+<div id="stage" tabindex="0" role="img" aria-label="3D model of the Hero Xpulse 200 4V. Arrow keys turn it, plus and minus zoom."><div id="msg" role="status">Building the bike</div></div>
+<footer>
+  <div class="set" id="views" role="group" aria-label="Views"></div>
+  <div class="set" id="opts" role="group" aria-label="Options">
+    <label for="steer">Steer <input id="steer" type="range" min="-38" max="38" value="-38"></label>
+    <button id="spin" aria-pressed="false">Spin wheels</button>
+    <button id="turn" aria-pressed="false">Turntable</button>
+    <button id="guard" aria-pressed="true">Crash guard</button>
+  </div>
+</footer>
+<script type="module" src="viewer.js"></script>
+</body>
+</html>
